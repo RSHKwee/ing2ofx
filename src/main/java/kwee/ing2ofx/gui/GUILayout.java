@@ -75,7 +75,8 @@ public class GUILayout extends JPanel implements ItemListener {
   private ApplicationMessages bundle = ApplicationMessages.getInstance();
 
   // Loglevels: OFF SEVERE WARNING INFO CONFIG FINE FINER FINEST ALL
-  static final String[] c_levels = { "OFF", "SEVERE", "WARNING", "INFO", "CONFIG", "FINE", "FINER", "FINEST", "ALL" };
+  static final String[] c_levels = { "OFF", "SEVERE", "WARNING", "INFO",
+      "CONFIG", "FINE", "FINER", "FINEST", "ALL" };
   static final String[] c_LogToDisk = { "Yes", "No" };
 
   // Replace "path/to/help/file" with the actual path to your help file
@@ -97,7 +98,8 @@ public class GUILayout extends JPanel implements ItemListener {
   private UserSetting m_param;
   private boolean m_4Help = false;
 
-  private File m_GnuCashExecutable = new File("C:/Program Files (x86)/gnucash/bin/gnucash.exe");
+  private File m_GnuCashExecutable = new File(
+      "C:/Program Files (x86)/gnucash/bin/gnucash.exe");
 //  private File m_Synonym_file;
   private File m_OutputFolder;
   private File[] m_CsvFiles;
@@ -133,7 +135,8 @@ public class GUILayout extends JPanel implements ItemListener {
 
     JLabel lblCSVFile = new JLabel(bundle.getMessage("SelectInpFile"));
     JButton btnOutputFolder = new JButton(bundle.getMessage("OutputFolder"));
-    JButton btnReadTransactions = new JButton(bundle.getMessage("ReadTransactions"));
+    JButton btnReadTransactions = new JButton(
+        bundle.getMessage("ReadTransactions"));
     JButton btnConvert = new JButton(bundle.getMessage("ConvertToOFX"));
 
     btnOutputFolder.setName("OutputFolder");
@@ -143,7 +146,8 @@ public class GUILayout extends JPanel implements ItemListener {
     // GUI items menubar
     JMenuBar menuBar = new JMenuBar();
 
-    JCheckBoxMenuItem chckbxAcountSeparateOFX = new JCheckBoxMenuItem(bundle.getMessage("AccountsInSeparateOFXFiles"));
+    JCheckBoxMenuItem chckbxAcountSeparateOFX = new JCheckBoxMenuItem(
+        bundle.getMessage("AccountsInSeparateOFXFiles"));
     chckbxAcountSeparateOFX.setName("AccountsInSeparateOFXFiles");
 
     JMenu mnGnuCashExe = new JMenu(bundle.getMessage("GnuCashExecutable"));
@@ -151,7 +155,8 @@ public class GUILayout extends JPanel implements ItemListener {
     JMenuItem mntmLoglevel = new JMenuItem(bundle.getMessage("Loglevel"));
     JMenuItem mntmLanguages = new JMenuItem(bundle.getMessage("Languages"));
 
-    JCheckBox chckbxInterest = new JCheckBox(bundle.getMessage("OnlyInterestTransaction"));
+    JCheckBox chckbxInterest = new JCheckBox(
+        bundle.getMessage("OnlyInterestTransaction"));
     chckbxInterest.setName("OnlyInterestTransaction");
 
     JTextField txtOutputFilename = new JTextField();
@@ -218,7 +223,8 @@ public class GUILayout extends JPanel implements ItemListener {
  */
 
     // Savings transactions
-    JCheckBoxMenuItem chcmnkbxInterest = new JCheckBoxMenuItem(bundle.getMessage("OnlyInterestTransaction"));
+    JCheckBoxMenuItem chcmnkbxInterest = new JCheckBoxMenuItem(
+        bundle.getMessage("OnlyInterestTransaction"));
     chcmnkbxInterest.setName("OnlyInterestTransaction");
     chcmnkbxInterest.setHorizontalAlignment(SwingConstants.LEFT);
     chcmnkbxInterest.setSelected(m_Interest);
@@ -228,7 +234,8 @@ public class GUILayout extends JPanel implements ItemListener {
         boolean selected = chcmnkbxInterest.isSelected();
         m_Interest = selected;
         m_param.set_Interest(m_Interest);
-        LOGGER.log(Level.CONFIG, bundle.getMessage("OnlyInterestTransactionSelected", Boolean.toString(selected)));
+        LOGGER.log(Level.CONFIG, bundle.getMessage(
+            "OnlyInterestTransactionSelected", Boolean.toString(selected)));
       }
     });
     mnSettings.add(chcmnkbxInterest);
@@ -253,7 +260,8 @@ public class GUILayout extends JPanel implements ItemListener {
         int option = fileChooser.showOpenDialog(GUILayout.this);
         if (option == JFileChooser.APPROVE_OPTION) {
           File file = fileChooser.getSelectedFile();
-          LOGGER.log(Level.INFO, bundle.getMessage("InstalledGnuCash", file.getAbsolutePath()));
+          LOGGER.log(Level.INFO,
+              bundle.getMessage("InstalledGnuCash", file.getAbsolutePath()));
           m_GnuCashExecutable = file;
           m_param.set_GnuCashExecutable(m_GnuCashExecutable);
           mntmGnuCashExe.setText(m_GnuCashExecutable.getAbsolutePath());
@@ -304,7 +312,8 @@ public class GUILayout extends JPanel implements ItemListener {
             m_param.set_Synonym_file(new File(""));
             mntmSynonym.setText("Geen bestand gekozen");
           } else {
-            LOGGER.log(Level.INFO, bundle.getMessage("SynonymFileSelected", file.getAbsolutePath()));
+            LOGGER.log(Level.INFO, bundle.getMessage("SynonymFileSelected",
+                file.getAbsolutePath()));
             m_param.set_Synonym_file(file);
             mntmSynonym.setText(file.getAbsolutePath());
           }
@@ -328,7 +337,8 @@ public class GUILayout extends JPanel implements ItemListener {
           i++;
         });
 
-        language = (String) JOptionPane.showInputDialog(frame, bundle.getMessage("Language") + "?", "nl",
+        language = (String) JOptionPane.showInputDialog(frame,
+            bundle.getMessage("Language") + "?", "nl",
             JOptionPane.QUESTION_MESSAGE, null, la_languages, m_Language);
         if (language != null) {
           m_Language = language;
@@ -350,7 +360,8 @@ public class GUILayout extends JPanel implements ItemListener {
       public void actionPerformed(ActionEvent e) {
         JFrame frame = new JFrame(bundle.getMessage("Loglevel"));
         String level = "";
-        level = (String) JOptionPane.showInputDialog(frame, bundle.getMessage("Loglevel") + "?", "INFO",
+        level = (String) JOptionPane.showInputDialog(frame,
+            bundle.getMessage("Loglevel") + "?", "INFO",
             JOptionPane.QUESTION_MESSAGE, null, c_levels, m_Level.toString());
         if (level != null) {
           m_Level = Level.parse(level.toUpperCase());
@@ -370,7 +381,8 @@ public class GUILayout extends JPanel implements ItemListener {
     // Get all the available look and feel that we are going to use for
     // creating the JMenuItem and assign the action listener to handle
     // the selection of menu item to change the look and feel.
-    UIManager.LookAndFeelInfo[] lookAndFeels = UIManager.getInstalledLookAndFeels();
+    UIManager.LookAndFeelInfo[] lookAndFeels = UIManager
+        .getInstalledLookAndFeels();
     for (UIManager.LookAndFeelInfo lookAndFeelInfo : lookAndFeels) {
       JMenuItem item = new JMenuItem(lookAndFeelInfo.getName());
       item.addActionListener(event -> {
@@ -396,7 +408,8 @@ public class GUILayout extends JPanel implements ItemListener {
     }
 
     // Option Logging to Disk
-    JCheckBoxMenuItem mntmLogToDisk = new JCheckBoxMenuItem(bundle.getMessage("CreateLogfiles"));
+    JCheckBoxMenuItem mntmLogToDisk = new JCheckBoxMenuItem(
+        bundle.getMessage("CreateLogfiles"));
     mntmLogToDisk.addActionListener(new ActionListener() {
       @Override
       public void actionPerformed(ActionEvent e) {
@@ -408,7 +421,8 @@ public class GUILayout extends JPanel implements ItemListener {
           int option = fileChooser.showOpenDialog(GUILayout.this);
           if (option == JFileChooser.APPROVE_OPTION) {
             File file = fileChooser.getSelectedFile();
-            LOGGER.log(Level.INFO, bundle.getMessage("LogFolder", file.getAbsolutePath()));
+            LOGGER.log(Level.INFO,
+                bundle.getMessage("LogFolder", file.getAbsolutePath()));
             m_LogDir = file.getAbsolutePath() + "/";
             m_param.set_LogDir(m_LogDir);
             m_param.set_toDisk(true);
@@ -421,7 +435,8 @@ public class GUILayout extends JPanel implements ItemListener {
         try {
           MyLogger.setup(m_Level, m_LogDir, m_toDisk);
         } catch (IOException es) {
-          LOGGER.log(Level.SEVERE, Class.class.getName() + ": " + es.toString());
+          LOGGER.log(Level.SEVERE,
+              Class.class.getName() + ": " + es.toString());
           es.printStackTrace();
         }
       }
@@ -429,7 +444,8 @@ public class GUILayout extends JPanel implements ItemListener {
     mnSettings.add(mntmLogToDisk);
 
     // Enable for Help
-    JCheckBoxMenuItem chckbxmntm4Help = new JCheckBoxMenuItem(bundle.getMessage("EnableAllFields"));
+    JCheckBoxMenuItem chckbxmntm4Help = new JCheckBoxMenuItem(
+        bundle.getMessage("EnableAllFields"));
     chckbxmntm4Help.addActionListener(new ActionListener() {
       @Override
       public void actionPerformed(ActionEvent e) {
@@ -446,7 +462,8 @@ public class GUILayout extends JPanel implements ItemListener {
           txtOutputFilename.setEnabled(false);
           btnConvert.setEnabled(false);
         }
-        LOGGER.log(Level.INFO, bundle.getMessage("EnableAllFieldsSelected", Boolean.toString(selected)));
+        LOGGER.log(Level.INFO, bundle.getMessage("EnableAllFieldsSelected",
+            Boolean.toString(selected)));
       }
     });
     mnSettings.add(chckbxmntm4Help);
@@ -457,7 +474,8 @@ public class GUILayout extends JPanel implements ItemListener {
     mntmPreferences.addActionListener(new ActionListener() {
       @Override
       public void actionPerformed(ActionEvent e) {
-        ShowPreferences showpref = new ShowPreferences(UserSetting.NodePrefName);
+        ShowPreferences showpref = new ShowPreferences(
+            UserSetting.NodePrefName);
         showpref.showAllPreferences();
       }
     });
@@ -487,7 +505,8 @@ public class GUILayout extends JPanel implements ItemListener {
             LOGGER.log(Level.INFO, e1.getMessage());
           }
         } else {
-          LOGGER.log(Level.INFO, bundle.getMessage("HelpFileNotFound", helpFile.getAbsolutePath()));
+          LOGGER.log(Level.INFO, bundle.getMessage("HelpFileNotFound",
+              helpFile.getAbsolutePath()));
         }
       }
     });
@@ -498,7 +517,8 @@ public class GUILayout extends JPanel implements ItemListener {
     mntmAbout.addActionListener(new ActionListener() {
       @Override
       public void actionPerformed(ActionEvent e) {
-        AboutWindow l_window = new AboutWindow(c_repoName, Main.m_creationtime, c_CopyrightYear);
+        AboutWindow l_window = new AboutWindow(c_repoName, Main.m_creationtime,
+            c_CopyrightYear);
         l_window.setVisible(true);
       }
     });
@@ -533,20 +553,27 @@ public class GUILayout extends JPanel implements ItemListener {
       }
     }
 
+    LOGGER.fine("output == null? " + (output == null) + " language="
+        + m_param.get_Language() + " toDisk=" + m_param.is_toDisk());
+    if (output == null) {
+      output = new JTextArea(); // of de juiste initialisatie
+    }
     output.setEditable(false);
     output.setTabSize(4);
-    JScrollPane outputPane = new JScrollPane(output, ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS,
+    JScrollPane outputPane = new JScrollPane(output,
+        ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS,
         ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
     bottomHalf.add(outputPane);
 
     JPanel panel = new JPanel();
     outputPane.setColumnHeaderView(panel);
-    panel.setLayout(new MigLayout("", "[129px][65px,grow][111px,grow][105px]", "[23px][][][][][][][][][][]"));
+    panel.setLayout(new MigLayout("", "[129px][65px,grow][111px,grow][105px]",
+        "[23px][][][][][][][][][][]"));
     outputPane.setColumnHeaderView(panel);
     outputPane.setSize(300, 500);
 
-    panel.setLayout(
-        new MigLayout("", "[46px,grow][][grow][205px,grow]", "[23px][23px][23px][23px][23px][23px][][][][]"));
+    panel.setLayout(new MigLayout("", "[46px,grow][][grow][205px,grow]",
+        "[23px][23px][23px][23px][23px][23px][][][][]"));
 
     panel.setMinimumSize(new Dimension(350, 300));
     panel.setPreferredSize(new Dimension(350, 290));
@@ -555,7 +582,8 @@ public class GUILayout extends JPanel implements ItemListener {
     lblCSVFile.setHorizontalAlignment(SwingConstants.RIGHT);
     panel.add(lblCSVFile, "cell 1 0");
 
-    JCheckBox chckbxClearTransactons = new JCheckBox(bundle.getMessage("ClearTransactions"));
+    JCheckBox chckbxClearTransactons = new JCheckBox(
+        bundle.getMessage("ClearTransactions"));
     chckbxClearTransactons.setName("ClearTransactions");
 
     JButton btnCSVFile = new JButton(bundle.getMessage("CSVXMLFile"));
@@ -568,7 +596,8 @@ public class GUILayout extends JPanel implements ItemListener {
       public void actionPerformed(ActionEvent e) {
         JFileChooser fileChooser = new JFileChooser();
         fileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
-        FileFilter filter = new FileNameExtensionFilter("CSVXMLFile", "csv", "xml", "zip");
+        FileFilter filter = new FileNameExtensionFilter("CSVXMLFile", "csv",
+            "xml", "zip");
         fileChooser.setFileFilter(filter);
 
         File[] l_files = null;
@@ -589,9 +618,12 @@ public class GUILayout extends JPanel implements ItemListener {
 
           for (int i = 0; i < files.length; i++) {
             file = files[i];
-            LOGGER.log(Level.INFO, bundle.getMessage("CSVXMLFileProcessed", file.getAbsolutePath()));
+            LOGGER.log(Level.INFO, bundle.getMessage("CSVXMLFileProcessed",
+                file.getAbsolutePath()));
             lblCSVFile.setText(file.getAbsolutePath());
-            l_filename = l_filename + kwee.library.FileUtils.getFileNameWithoutExtension(file) + ".ofx" + "; ";
+            l_filename = l_filename
+                + kwee.library.FileUtils.getFileNameWithoutExtension(file)
+                + ".ofx" + "; ";
           }
           txtOutputFilename.setText(l_filename);
           txtOutputFilename.setEnabled(true);
@@ -617,7 +649,8 @@ public class GUILayout extends JPanel implements ItemListener {
         boolean selected = chckbxClearTransactons.isSelected();
         m_ClearTransactions = selected;
         m_param.set_ClearTransactions(m_ClearTransactions);
-        LOGGER.log(Level.CONFIG, bundle.getMessage("ClearTransactionsSelected", Boolean.toString(selected)));
+        LOGGER.log(Level.CONFIG, bundle.getMessage("ClearTransactionsSelected",
+            Boolean.toString(selected)));
         LOGGER.log(Level.CONFIG, m_param.print());
       }
     });
@@ -655,7 +688,8 @@ public class GUILayout extends JPanel implements ItemListener {
           m_OfxTransactions.clear();
           m_metainfo.clear();
         }
-        ActionReadTransactions l_action = new ActionReadTransactions(m_CsvFiles, m_ProgressBar, lblProgressLabel);
+        ActionReadTransactions l_action = new ActionReadTransactions(m_CsvFiles,
+            m_ProgressBar, lblProgressLabel);
         l_action.execute();
         List<OfxTransaction> l_OfxTransactions = new LinkedList<OfxTransaction>();
         try {
@@ -665,18 +699,22 @@ public class GUILayout extends JPanel implements ItemListener {
         }
 
         int l_read = l_OfxTransactions.size();
-        l_OfxTransactions = OfxFunctions.uniqueOfxTransactions(m_OfxTransactions, l_OfxTransactions);
+        l_OfxTransactions = OfxFunctions
+            .uniqueOfxTransactions(m_OfxTransactions, l_OfxTransactions);
         int l_unique = l_OfxTransactions.size();
 
         String ls_read = Integer.toString(l_read);
         String ls_unique = Integer.toString(l_unique);
 
-        LOGGER.log(Level.INFO, bundle.getMessage("TransactionsRead", ls_read, ls_unique));
+        LOGGER.log(Level.INFO,
+            bundle.getMessage("TransactionsRead", ls_read, ls_unique));
 
         m_OfxTransactions.addAll(l_OfxTransactions);
-        LOGGER.log(Level.INFO, bundle.getMessage("GrandTotalTransactionsRead", m_OfxTransactions.size()));
+        LOGGER.log(Level.INFO, bundle.getMessage("GrandTotalTransactionsRead",
+            m_OfxTransactions.size()));
 
-        m_metainfo = OfxFunctions.addMetaInfo(m_metainfo, l_action.getOfxMetaInfo(), l_OfxTransactions);
+        m_metainfo = OfxFunctions.addMetaInfo(m_metainfo,
+            l_action.getOfxMetaInfo(), l_OfxTransactions);
         btnConvert.setEnabled(l_action.TransactionsProcessed());
       }
     });
@@ -700,9 +738,10 @@ public class GUILayout extends JPanel implements ItemListener {
         btnConvert.setEnabled(false);
 
         LOGGER.log(Level.FINE, bundle.getMessage("StartConversions"));
-        ActionConvertTransactions l_action = new ActionConvertTransactions(m_OfxTransactions, m_metainfo, m_CsvFiles,
-            lblOutputFolder.getText(), chckbxAcountSeparateOFX.isSelected(), chckbxInterest.isSelected(), m_ProgressBar,
-            lblProgressLabel);
+        ActionConvertTransactions l_action = new ActionConvertTransactions(
+            m_OfxTransactions, m_metainfo, m_CsvFiles,
+            lblOutputFolder.getText(), chckbxAcountSeparateOFX.isSelected(),
+            chckbxInterest.isSelected(), m_ProgressBar, lblProgressLabel);
         l_action.execute();
         LOGGER.log(Level.FINE, bundle.getMessage("ConversionsDone"));
       }
@@ -718,10 +757,12 @@ public class GUILayout extends JPanel implements ItemListener {
     btnGNUCash.addActionListener(new ActionListener() {
       @Override
       public void actionPerformed(ActionEvent e) {
-        LOGGER.log(Level.INFO, "Start GNUCash: " + m_GnuCashExecutable.getAbsolutePath());
+        LOGGER.log(Level.INFO,
+            "Start GNUCash: " + m_GnuCashExecutable.getAbsolutePath());
         OutputToLoggerReader l_reader = new OutputToLoggerReader();
         try {
-          String l_logging = l_reader.getReadOut(m_GnuCashExecutable.getAbsolutePath());
+          String l_logging = l_reader
+              .getReadOut(m_GnuCashExecutable.getAbsolutePath());
           LOGGER.log(Level.INFO, l_logging);
         } catch (IOException | InterruptedException e1) {
           e1.printStackTrace();
@@ -758,11 +799,14 @@ public class GUILayout extends JPanel implements ItemListener {
   private void initOFXSettings() {
     CurrencyEnum l_currency = CurrencyEnum.EUR;
     Charset l_encoding = Charset.forName("ISO-8859-1");
-    Locale l_locale = new Locale.Builder().setLanguage("nl").setRegion("NL").build(); // Default: Decimal comma
+    Locale l_locale = new Locale.Builder().setLanguage("nl").setRegion("NL")
+        .build(); // Default: Decimal comma
     if (m_Language.equalsIgnoreCase("nl")) {
-      l_locale = new Locale.Builder().setLanguage("nl").setRegion("NL").build(); // Decimal comma
+      l_locale = new Locale.Builder().setLanguage("nl").setRegion("NL").build(); // Decimal
+                                                                                 // comma
     } else if (m_Language.equalsIgnoreCase("en")) {
-      l_locale = new Locale.Builder().setLanguage("en").setRegion("US").build(); // Decimal point
+      l_locale = new Locale.Builder().setLanguage("en").setRegion("US").build(); // Decimal
+                                                                                 // point
     }
 
     m_ofxSettings = OFXSettings.getInstance();
@@ -773,11 +817,14 @@ public class GUILayout extends JPanel implements ItemListener {
   }
 
   private void setLocale(String a_lang) {
-    Locale l_locale = new Locale.Builder().setLanguage("nl").setRegion("NL").build(); // Default: Decimal comma
+    Locale l_locale = new Locale.Builder().setLanguage("nl").setRegion("NL")
+        .build(); // Default: Decimal comma
     if (a_lang.equalsIgnoreCase("nl")) {
-      l_locale = new Locale.Builder().setLanguage("nl").setRegion("NL").build(); // Decimal comma
+      l_locale = new Locale.Builder().setLanguage("nl").setRegion("NL").build(); // Decimal
+                                                                                 // comma
     } else if (m_Language.equalsIgnoreCase("en")) {
-      l_locale = new Locale.Builder().setLanguage("en").setRegion("US").build(); // Decimal point
+      l_locale = new Locale.Builder().setLanguage("en").setRegion("US").build(); // Decimal
+                                                                                 // point
     }
     m_ofxSettings.setLocale(l_locale);
   }

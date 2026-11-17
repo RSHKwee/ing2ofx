@@ -562,7 +562,7 @@
                  
                  <!-- 4. Tijdelijke map opruimen -->
                  <delete dir="${project.build.directory}/zip-temp"/>
-                 <delete file="${project.build.directory}/Programs-archive.zip"/>				 
+                <!-- <delete file="${project.build.directory}/Programs-archive.zip"/> -->				 
                </target>
              </configuration>
            </execution>		   
