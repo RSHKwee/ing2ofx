@@ -3,7 +3,6 @@ package kwee.ing2ofx.gui;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
-import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -19,7 +18,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import kwee.ing2ofx.main.Main;
 import kwee.ing2ofx.main.UserSetting;
 import kwee.library.FileUtils;
 import kwee.logger.MyLogger;
@@ -86,21 +84,26 @@ public class GUILayoutTest {
     m_param.save();
     m_assertFiles = new AssertFiles(m_OutputDir, m_DirExp_Suffux);
 
-    // Launch your application or obtain a reference to an existing Swing frame
+    // Start de applicatie via ApplicationLauncher (deze roept createAndShowGUI
+    // zelf aan op de EDT). Niet daarna nog eens createAndShowGUI() aanroepen.
     ApplicationLauncher.application(kwee.ing2ofx.main.Main.class).start();
-    try {
-      TimeUnit.SECONDS.sleep(1);
-    } catch (InterruptedException e) {
-      LOGGER.log(Level.INFO, e.getMessage());
-    }
 
-    // Create a FrameFixture instance
-    JFrame l_frame = Main.createAndShowGUI();
-    l_frame.setName("DEFAULT");
-
-    // Get the robot associated with the FrameFixture
+    // Robot en fixture ophalen; waitForIdle synchroniseert met de EDT
+    // in plaats van een blinde sleep.
     Robot robot = BasicRobot.robotWithCurrentAwtHierarchy();
+    robot.waitForIdle();
+
+    // Haal het frame op dat door de applicatie is aangemaakt.
+    JFrame l_frame = robot.finder().find(
+        new org.assertj.swing.core.GenericTypeMatcher<JFrame>(JFrame.class) {
+          @Override
+          protected boolean isMatching(JFrame frame) {
+            return frame.isShowing();
+          }
+        });
+
     frame = new FrameFixture(robot, l_frame);
+    frame.robot().waitForIdle();
 
     TestLogger.setup(Level.INFO);
   }
@@ -112,7 +115,9 @@ public class GUILayoutTest {
   public void tearDown() throws Exception {
     m_param.unfreeze();
     m_param.save();
-    this.frame.cleanUp();
+    if (this.frame != null) {
+      this.frame.cleanUp();
+    }
     TestLogger.close();
   }
 
