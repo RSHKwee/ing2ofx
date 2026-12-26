@@ -1,9 +1,8 @@
 package kwee.ing2ofx.gui;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -24,6 +23,8 @@ import kwee.ing2ofx.main.UserSetting;
 import kwee.library.FileUtils;
 import kwee.logger.MyLogger;
 import kwee.logger.TestLogger;
+import kwee.testutils.TestFunctions;
+import kwee.testutils.asserts.AssertFiles;
 
 public class GUILayoutInitieelTest {
   private static final Logger LOGGER = MyLogger.getLogger();
@@ -39,6 +40,7 @@ public class GUILayoutInitieelTest {
   private UserSetting m_param = UserSetting.getInstance();
   private TestFunctions m_Functions = new TestFunctions();
   private String m_OutputDir = "";
+  private AssertFiles m_assertFiles;
 
   // Expected results in following dirs:
   private String m_DirExp_Suffux = "_Exp";
@@ -47,8 +49,8 @@ public class GUILayoutInitieelTest {
   private String m_OfxEnkelING = "OFX_ING_Init";
 
   /**
-   * setUp, store original User parameters and reset parameters for Test purpose.
-   * Start GUI
+   * setUp, store original User parameters and reset parameters for Test
+   * purpose. Start GUI
    */
   @BeforeEach
   public void setUp() throws Exception {
@@ -73,6 +75,7 @@ public class GUILayoutInitieelTest {
     m_param.remove_Synonym_file();
 
     m_param.save();
+    m_assertFiles = new AssertFiles(m_OutputDir, m_DirExp_Suffux);
 
     // Launch your application or obtain a reference to an existing Swing frame
     ApplicationLauncher.application(kwee.ing2ofx.main.Main.class).start();
@@ -116,13 +119,15 @@ public class GUILayoutInitieelTest {
     frame.button("CSVXMLFile").click();
     JFileChooserFixture fileChooser = frame.fileChooser();
     fileChooser.setCurrentDirectory(new File(m_OutputDir));
-    fileChooser.fileNameTextBox().setText(c_IngTransFile); // Set the desired file name
+    fileChooser.fileNameTextBox().setText(c_IngTransFile); // Set the desired
+                                                           // file name
     fileChooser.approve();
     frame.button("ReadTransactions").click();
 
     frame.button("OutputFolder").click();
     fileChooser = frame.fileChooser();
-    fileChooser.setCurrentDirectory(new File(m_OutputDir + "/" + m_OfxEnkelING + "/"));
+    fileChooser
+        .setCurrentDirectory(new File(m_OutputDir + "/" + m_OfxEnkelING + "/"));
     fileChooser.approve();
 
     frame.button("ConvertToOFX").click();
@@ -131,57 +136,19 @@ public class GUILayoutInitieelTest {
     synchronized (lock) {
       String logOutput = TestLogger.getOutput();
 
-      assertTrue(logOutput.contains("Gelezen transacties: 124, na verwijdering doublures: 124"));
+      assertTrue(logOutput.contains(
+          "Gelezen transacties: 124, na verwijdering doublures: 124"));
       assertTrue(logOutput.contains("Eindtotaal van gelezen transacties: 124"));
 
-      AssertXmlFile(m_OfxEnkelING, "NL54BKMG0378842587_Alle_rekeningen.ofx");
-      AssertXmlFile(m_OfxEnkelING, "NL90KNAB0445266309_Alle_rekeningen.ofx");
-      AssertXmlFile(m_OfxEnkelING, "NL94COBA0678011583_Alle_rekeningen.ofx");
-      AssertFile(m_OfxEnkelING, "_Saldos_Alle_rekeningen.csv");
+      m_assertFiles.AssertXmlFile(m_OfxEnkelING,
+          "NL54BKMG0378842587_Alle_rekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxEnkelING,
+          "NL90KNAB0445266309_Alle_rekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxEnkelING,
+          "NL94COBA0678011583_Alle_rekeningen.ofx");
+      m_assertFiles.AssertFile(m_OfxEnkelING, "_Saldos_Alle_rekeningen.csv");
 
       LOGGER.log(Level.INFO, "Ready testGUILayoutING");
     }
-  }
-
-  // File asserts
-  /**
-   * File assert for XML files
-   * 
-   * @param a_dir      Test dir prefix
-   * @param a_filename Filename
-   */
-  private void AssertXmlFile(String a_dir, String a_filename) {
-    boolean bstat = false;
-    String l_filename1 = m_OutputDir + "/" + a_dir + m_DirExp_Suffux + "/" + a_filename;
-    String l_filename2 = m_OutputDir + "/" + a_dir + "/" + a_filename;
-    try {
-      bstat = m_Functions.compareXmlFiles(l_filename1, l_filename2);
-      if (!bstat) {
-        LOGGER.log(Level.INFO,
-            "Files not equal " + a_dir + m_DirExp_Suffux + "/" + a_filename + " and " + a_dir + "/" + a_filename);
-      }
-    } catch (IOException e) {
-      // e.printStackTrace();
-      LOGGER.log(Level.INFO, e.getMessage() + "File " + a_dir + "/" + a_filename + " and " + a_dir + m_DirExp_Suffux);
-    }
-    assertTrue(bstat);
-  }
-
-  /**
-   * File assert for log files
-   * 
-   * @param a_dir      Test dir prefix
-   * @param a_filename Filename
-   */
-  private void AssertFile(String a_dir, String a_filename) {
-    boolean bstat = false;
-    String l_filename1 = m_OutputDir + "/" + a_dir + m_DirExp_Suffux + "/" + a_filename;
-    String l_filename2 = m_OutputDir + "/" + a_dir + "/" + a_filename;
-    bstat = FileUtils.FileContentsEquals(l_filename1, l_filename2);
-    if (!bstat) {
-      LOGGER.log(Level.INFO,
-          "Files not equal " + a_dir + m_DirExp_Suffux + "/" + a_filename + " and " + a_dir + "/" + a_filename);
-    }
-    assertTrue(bstat);
   }
 }

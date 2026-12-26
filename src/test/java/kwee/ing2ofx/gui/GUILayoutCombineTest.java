@@ -1,9 +1,8 @@
 package kwee.ing2ofx.gui;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -25,6 +24,8 @@ import kwee.ing2ofx.main.UserSetting;
 import kwee.library.FileUtils;
 import kwee.logger.MyLogger;
 import kwee.logger.TestLogger;
+import kwee.testutils.TestFunctions;
+import kwee.testutils.asserts.AssertFiles;
 
 public class GUILayoutCombineTest {
   private static final Logger LOGGER = MyLogger.getLogger();
@@ -42,6 +43,7 @@ public class GUILayoutCombineTest {
   private UserSetting m_param = UserSetting.getInstance();
   private TestFunctions m_Functions = new TestFunctions();
   private String m_OutputDir;
+  private AssertFiles m_assertFiles;
 
   // Expected results in following dirs:
   private String m_DirExp_Suffux = "_Exp";
@@ -53,8 +55,8 @@ public class GUILayoutCombineTest {
   private String m_OfxCombineSimple = "OFX_CombineSimple";
 
   /**
-   * setUp, store original User parameters and reset parameters for Test purpose.
-   * Start GUI
+   * setUp, store original User parameters and reset parameters for Test
+   * purpose. Start GUI
    */
   @BeforeEach
   public void setUp() throws Exception {
@@ -76,6 +78,7 @@ public class GUILayoutCombineTest {
     m_OutputDir = ll_file.getParent();
     m_param.set_Synonym_file(new File(m_OutputDir + "/" + c_SynonymFile));
     m_param.save();
+    m_assertFiles = new AssertFiles(m_OutputDir, m_DirExp_Suffux);
 
     // Launch your application or obtain a reference to an existing Swing frame
     ApplicationLauncher.application(kwee.ing2ofx.main.Main.class).start();
@@ -138,30 +141,43 @@ public class GUILayoutCombineTest {
     synchronized (lock) {
       String logOutput = TestLogger.getOutput();
 
-      assertTrue(logOutput.contains("Gelezen transacties: 157, na verwijdering doublures: 157"));
+      assertTrue(logOutput.contains(
+          "Gelezen transacties: 157, na verwijdering doublures: 157"));
       assertTrue(logOutput.contains("Eindtotaal van gelezen transacties: 157"));
 
-      AssertXmlFile(m_OfxCombine, "Aap_K222-12345_Alle_spaarrekeningen.ofx");
-      AssertXmlFile(m_OfxCombine, "Aap_NL45TRIO0953178943_transactie-historie.ofx");
-      AssertXmlFile(m_OfxCombine, "Aap_NL94COBA0678011583_Alle_rekeningen.ofx");
-      AssertXmlFile(m_OfxCombine, "Aap_NL94COBA0678011583_K333-12345_Alle_spaarrekeningen.ofx");
-      AssertXmlFile(m_OfxCombine, "Aap_NL94COBA0678011583_K444-12345_Alle_spaarrekeningen.ofx");
-      AssertXmlFile(m_OfxCombine, "Basis_NL20LPLN0892606304_transactie-historie.ofx");
-      AssertXmlFile(m_OfxCombine, "Mies_NL54BKMG0378842587_Alle_rekeningen.ofx");
-      AssertXmlFile(m_OfxCombine, "Mies_NL54BKMG0378842587_K111-12345_Alle_spaarrekeningen.ofx");
-      AssertXmlFile(m_OfxCombine, "Noot_NL90KNAB0445266309_Alle_rekeningen.ofx");
-      AssertXmlFile(m_OfxCombine, "Noot_NL90KNAB0445266309_K555-12345_Alle_spaarrekeningen.ofx");
-      AssertXmlFile(m_OfxCombine, "Teun_NL38RABO0192584529_transactie-historie.ofx");
-      AssertXmlFile(m_OfxCombine, "Vuur_NL75FVLB0105564737_transactie-historie.ofx");
-      AssertFile(m_OfxCombine, "_Saldos_transactie-historie.csv");
+      m_assertFiles.AssertXmlFile(m_OfxCombine,
+          "Aap_K222-12345_Alle_spaarrekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombine,
+          "Aap_NL45TRIO0953178943_transactie-historie.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombine,
+          "Aap_NL94COBA0678011583_Alle_rekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombine,
+          "Aap_NL94COBA0678011583_K333-12345_Alle_spaarrekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombine,
+          "Aap_NL94COBA0678011583_K444-12345_Alle_spaarrekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombine,
+          "Basis_NL20LPLN0892606304_transactie-historie.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombine,
+          "Mies_NL54BKMG0378842587_Alle_rekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombine,
+          "Mies_NL54BKMG0378842587_K111-12345_Alle_spaarrekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombine,
+          "Noot_NL90KNAB0445266309_Alle_rekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombine,
+          "Noot_NL90KNAB0445266309_K555-12345_Alle_spaarrekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombine,
+          "Teun_NL38RABO0192584529_transactie-historie.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombine,
+          "Vuur_NL75FVLB0105564737_transactie-historie.ofx");
+      m_assertFiles.AssertFile(m_OfxCombine, "_Saldos_transactie-historie.csv");
 
       LOGGER.log(Level.INFO, "Ready testGUILayoutCombine");
     }
   }
 
   /**
-   * Test handling of Combined ING-, ING Saving- and SNS Transactions and make use
-   * of a Synonym file.
+   * Test handling of Combined ING-, ING Saving- and SNS Transactions and make
+   * use of a Synonym file.
    */
   @Test
   public void testGUILayoutCombineSyn() {
@@ -177,7 +193,8 @@ public class GUILayoutCombineTest {
 
     frame.button("OutputFolder").click();
     JFileChooserFixture fileChooser = frame.fileChooser();
-    fileChooser.setCurrentDirectory(new File(m_OutputDir + "/" + m_OfxCombineSyn));
+    fileChooser
+        .setCurrentDirectory(new File(m_OutputDir + "/" + m_OfxCombineSyn));
     fileChooser.approve();
 
     frame.button("CSVXMLFile").click();
@@ -198,22 +215,36 @@ public class GUILayoutCombineTest {
     synchronized (lock) {
       String logOutput = TestLogger.getOutput();
 
-      assertTrue(logOutput.contains("Gelezen transacties: 157, na verwijdering doublures: 157"));
+      assertTrue(logOutput.contains(
+          "Gelezen transacties: 157, na verwijdering doublures: 157"));
       assertTrue(logOutput.contains("Eindtotaal van gelezen transacties: 157"));
 
-      AssertXmlFile(m_OfxCombineSyn, "Aap_K222-12345_Alle_spaarrekeningen.ofx");
-      AssertXmlFile(m_OfxCombineSyn, "Aap_NL45TRIO0953178943_transactie-historie.ofx");
-      AssertXmlFile(m_OfxCombineSyn, "Aap_NL94COBA0678011583_Alle_rekeningen.ofx");
-      AssertXmlFile(m_OfxCombineSyn, "Aap_NL94COBA0678011583_K333-12345_Alle_spaarrekeningen.ofx");
-      AssertXmlFile(m_OfxCombineSyn, "Aap_NL94COBA0678011583_K444-12345_Alle_spaarrekeningen.ofx");
-      AssertXmlFile(m_OfxCombineSyn, "Basis_NL20LPLN0892606304_transactie-historie.ofx");
-      AssertXmlFile(m_OfxCombineSyn, "Mies_NL54BKMG0378842587_Alle_rekeningen.ofx");
-      AssertXmlFile(m_OfxCombineSyn, "Mies_NL54BKMG0378842587_K111-12345_Alle_spaarrekeningen.ofx");
-      AssertXmlFile(m_OfxCombineSyn, "Noot_NL90KNAB0445266309_Alle_rekeningen.ofx");
-      AssertXmlFile(m_OfxCombineSyn, "Noot_NL90KNAB0445266309_K555-12345_Alle_spaarrekeningen.ofx");
-      AssertXmlFile(m_OfxCombineSyn, "Teun_NL38RABO0192584529_transactie-historie.ofx");
-      AssertXmlFile(m_OfxCombineSyn, "Vuur_NL75FVLB0105564737_transactie-historie.ofx");
-      AssertFile(m_OfxCombineSyn, "_Saldos_transactie-historie.csv");
+      m_assertFiles.AssertXmlFile(m_OfxCombineSyn,
+          "Aap_K222-12345_Alle_spaarrekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineSyn,
+          "Aap_NL45TRIO0953178943_transactie-historie.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineSyn,
+          "Aap_NL94COBA0678011583_Alle_rekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineSyn,
+          "Aap_NL94COBA0678011583_K333-12345_Alle_spaarrekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineSyn,
+          "Aap_NL94COBA0678011583_K444-12345_Alle_spaarrekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineSyn,
+          "Basis_NL20LPLN0892606304_transactie-historie.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineSyn,
+          "Mies_NL54BKMG0378842587_Alle_rekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineSyn,
+          "Mies_NL54BKMG0378842587_K111-12345_Alle_spaarrekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineSyn,
+          "Noot_NL90KNAB0445266309_Alle_rekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineSyn,
+          "Noot_NL90KNAB0445266309_K555-12345_Alle_spaarrekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineSyn,
+          "Teun_NL38RABO0192584529_transactie-historie.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineSyn,
+          "Vuur_NL75FVLB0105564737_transactie-historie.ofx");
+      m_assertFiles.AssertFile(m_OfxCombineSyn,
+          "_Saldos_transactie-historie.csv");
       LOGGER.log(Level.INFO, "Ready testGUILayoutCombineSyn");
     }
   }
@@ -231,7 +262,8 @@ public class GUILayoutCombineTest {
 
     frame.button("OutputFolder").click();
     JFileChooserFixture fileChooser = frame.fileChooser();
-    fileChooser.setCurrentDirectory(new File(m_OutputDir + "/" + m_OfxCombineDouble));
+    fileChooser
+        .setCurrentDirectory(new File(m_OutputDir + "/" + m_OfxCombineDouble));
     fileChooser.approve();
 
     frame.button("CSVXMLFile").click();
@@ -263,24 +295,39 @@ public class GUILayoutCombineTest {
     synchronized (lock) {
       // Logmessages
       String logOutput = TestLogger.getOutput();
-      assertTrue(logOutput.contains("Gelezen transacties: 157, na verwijdering doublures: 157"));
-      assertTrue(logOutput.contains("Gelezen transacties: 157, na verwijdering doublures: 0"));
+      assertTrue(logOutput.contains(
+          "Gelezen transacties: 157, na verwijdering doublures: 157"));
+      assertTrue(logOutput
+          .contains("Gelezen transacties: 157, na verwijdering doublures: 0"));
       assertTrue(logOutput.contains("Eindtotaal van gelezen transacties: 157"));
 
       // Generated files
-      AssertXmlFile(m_OfxCombineDouble, "Aap_K222-12345_Alle_spaarrekeningen.ofx");
-      AssertXmlFile(m_OfxCombineDouble, "Aap_NL45TRIO0953178943_transactie-historie.ofx");
-      AssertXmlFile(m_OfxCombineDouble, "Aap_NL94COBA0678011583_Alle_rekeningen.ofx");
-      AssertXmlFile(m_OfxCombineDouble, "Aap_NL94COBA0678011583_K333-12345_Alle_spaarrekeningen.ofx");
-      AssertXmlFile(m_OfxCombineDouble, "Aap_NL94COBA0678011583_K444-12345_Alle_spaarrekeningen.ofx");
-      AssertXmlFile(m_OfxCombineDouble, "Basis_NL20LPLN0892606304_transactie-historie.ofx");
-      AssertXmlFile(m_OfxCombineDouble, "Mies_NL54BKMG0378842587_Alle_rekeningen.ofx");
-      AssertXmlFile(m_OfxCombineDouble, "Mies_NL54BKMG0378842587_K111-12345_Alle_spaarrekeningen.ofx");
-      AssertXmlFile(m_OfxCombineDouble, "Noot_NL90KNAB0445266309_Alle_rekeningen.ofx");
-      AssertXmlFile(m_OfxCombineDouble, "Noot_NL90KNAB0445266309_K555-12345_Alle_spaarrekeningen.ofx");
-      AssertXmlFile(m_OfxCombineDouble, "Teun_NL38RABO0192584529_transactie-historie.ofx");
-      AssertXmlFile(m_OfxCombineDouble, "Vuur_NL75FVLB0105564737_transactie-historie.ofx");
-      AssertFile(m_OfxCombineDouble, "_Saldos_transactie-historie.csv");
+      m_assertFiles.AssertXmlFile(m_OfxCombineDouble,
+          "Aap_K222-12345_Alle_spaarrekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineDouble,
+          "Aap_NL45TRIO0953178943_transactie-historie.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineDouble,
+          "Aap_NL94COBA0678011583_Alle_rekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineDouble,
+          "Aap_NL94COBA0678011583_K333-12345_Alle_spaarrekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineDouble,
+          "Aap_NL94COBA0678011583_K444-12345_Alle_spaarrekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineDouble,
+          "Basis_NL20LPLN0892606304_transactie-historie.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineDouble,
+          "Mies_NL54BKMG0378842587_Alle_rekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineDouble,
+          "Mies_NL54BKMG0378842587_K111-12345_Alle_spaarrekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineDouble,
+          "Noot_NL90KNAB0445266309_Alle_rekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineDouble,
+          "Noot_NL90KNAB0445266309_K555-12345_Alle_spaarrekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineDouble,
+          "Teun_NL38RABO0192584529_transactie-historie.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineDouble,
+          "Vuur_NL75FVLB0105564737_transactie-historie.ofx");
+      m_assertFiles.AssertFile(m_OfxCombineDouble,
+          "_Saldos_transactie-historie.csv");
       LOGGER.log(Level.INFO, "Ready testGUILayoutCombine");
     }
   }
@@ -295,7 +342,8 @@ public class GUILayoutCombineTest {
 
     frame.button("OutputFolder").click();
     JFileChooserFixture fileChooser = frame.fileChooser();
-    fileChooser.setCurrentDirectory(new File(m_OutputDir + "/" + m_OfxCombineSimple));
+    fileChooser
+        .setCurrentDirectory(new File(m_OutputDir + "/" + m_OfxCombineSimple));
     fileChooser.approve();
 
     frame.button("CSVXMLFile").click();
@@ -315,56 +363,18 @@ public class GUILayoutCombineTest {
     synchronized (lock) {
       // Logmessages
       String logOutput = TestLogger.getOutput();
-      assertTrue(logOutput.contains("Gelezen transacties: 4, na verwijdering doublures: 4"));
+      assertTrue(logOutput
+          .contains("Gelezen transacties: 4, na verwijdering doublures: 4"));
       assertTrue(logOutput.contains("Eindtotaal van gelezen transacties: 4"));
 
       // Generated files
-      AssertXmlFile(m_OfxCombineSimple, "Aap_NL94COBA0678011583_SNS_ING_Alle_rekeningen.ofx");
-      AssertXmlFile(m_OfxCombineSimple, "Basis_NL20LPLN0892606304_SNS_ING_transactie-historie.ofx");
-      AssertFile(m_OfxCombineSimple, "_Saldos_SNS_ING_transactie-historie.csv");
+      m_assertFiles.AssertXmlFile(m_OfxCombineSimple,
+          "Aap_NL94COBA0678011583_SNS_ING_Alle_rekeningen.ofx");
+      m_assertFiles.AssertXmlFile(m_OfxCombineSimple,
+          "Basis_NL20LPLN0892606304_SNS_ING_transactie-historie.ofx");
+      m_assertFiles.AssertFile(m_OfxCombineSimple,
+          "_Saldos_SNS_ING_transactie-historie.csv");
       LOGGER.log(Level.INFO, "Ready testGUILayoutSimple");
     }
-  }
-
-  // File asserts
-  /**
-   * File assert for XML files
-   * 
-   * @param a_dir      Test dir prefix
-   * @param a_filename Filename
-   */
-  private void AssertXmlFile(String a_dir, String a_filename) {
-    boolean bstat = false;
-    String l_filename1 = m_OutputDir + "/" + a_dir + m_DirExp_Suffux + "/" + a_filename;
-    String l_filename2 = m_OutputDir + "/" + a_dir + "/" + a_filename;
-    try {
-      bstat = m_Functions.compareXmlFiles(l_filename1, l_filename2);
-      if (!bstat) {
-        LOGGER.log(Level.INFO,
-            "Files not equal " + a_dir + m_DirExp_Suffux + "/" + a_filename + " and " + a_dir + "/" + a_filename);
-      }
-    } catch (IOException e) {
-      // e.printStackTrace();
-      LOGGER.log(Level.INFO, e.getMessage() + "File " + a_dir + "/" + a_filename + " and " + a_dir + m_DirExp_Suffux);
-    }
-    assertTrue(bstat);
-  }
-
-  /**
-   * File assert for log files
-   * 
-   * @param a_dir      Test dir prefix
-   * @param a_filename Filename
-   */
-  private void AssertFile(String a_dir, String a_filename) {
-    boolean bstat = false;
-    String l_filename1 = m_OutputDir + "/" + a_dir + m_DirExp_Suffux + "/" + a_filename;
-    String l_filename2 = m_OutputDir + "/" + a_dir + "/" + a_filename;
-    bstat = FileUtils.FileContentsEquals(l_filename1, l_filename2);
-    if (!bstat) {
-      LOGGER.log(Level.INFO,
-          "Files not equal " + a_dir + m_DirExp_Suffux + "/" + a_filename + " and " + a_dir + "/" + a_filename);
-    }
-    assertTrue(bstat);
   }
 }

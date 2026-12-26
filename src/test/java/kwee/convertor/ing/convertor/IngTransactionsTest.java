@@ -3,9 +3,9 @@
  */
 package kwee.convertor.ing.convertor;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.math.BigDecimal;
@@ -27,11 +27,11 @@ import org.junit.jupiter.api.Test;
 import kwee.ing2ofx.convertor.ing.convertor.IngTransactions;
 import kwee.ing2ofx.convertor.ing.ingLibrary.IngSavingTransaction;
 import kwee.ing2ofx.convertor.ing.ingLibrary.IngTransaction;
-import kwee.ing2ofx.gui.TestFunctions;
 import kwee.ing2ofx.main.UserSetting;
 import kwee.ing2ofx.ofxLibrary.OfxMetaInfo;
 import kwee.ing2ofx.ofxLibrary.OfxTransaction;
 import kwee.library.DateToNumeric;
+import kwee.testutils.TestFunctions;
 
 /**
  * @author René
@@ -96,7 +96,8 @@ public class IngTransactionsTest {
   public void testLoad() {
     IngTransactions l_transSaving = new IngTransactions(m_IngSavingFile);
     l_transSaving.load();
-    List<IngSavingTransaction> l_SavingTransactions = l_transSaving.getIngSavingTransactions();
+    List<IngSavingTransaction> l_SavingTransactions = l_transSaving
+        .getIngSavingTransactions();
     int l_nrSavingTrans = l_SavingTransactions.size();
     assertEquals(l_nrSavingTrans, 3);
 
@@ -130,14 +131,16 @@ public class IngTransactionsTest {
   public void testGetIngTransactions() {
     IngTransactions l_trans = new IngTransactions(m_IngFile);
     l_trans.load();
-    List<IngSavingTransaction> l_SavingTransactions = l_trans.getIngSavingTransactions();
+    List<IngSavingTransaction> l_SavingTransactions = l_trans
+        .getIngSavingTransactions();
     assertTrue(l_SavingTransactions.isEmpty());
 
     List<IngTransaction> l_Transactions = l_trans.getIngTransactions();
     loadINGTransactionExp();
 
     assertTrue(compareINGTrans(l_Transactions, m_Transactions_exp));
-    LOGGER.log(Level.FINE, "Result:" + compareINGTrans(l_Transactions, m_Transactions_exp));
+    LOGGER.log(Level.FINE,
+        "Result:" + compareINGTrans(l_Transactions, m_Transactions_exp));
   }
 
   /**
@@ -151,10 +154,14 @@ public class IngTransactionsTest {
     List<IngTransaction> l_Transactions = l_transSaving.getIngTransactions();
     assertTrue(l_Transactions.isEmpty());
 
-    List<IngSavingTransaction> l_SavingTransactions = l_transSaving.getIngSavingTransactions();
+    List<IngSavingTransaction> l_SavingTransactions = l_transSaving
+        .getIngSavingTransactions();
     loadINGSavingTransactionExp();
-    assertTrue(compareINGSavingTrans(l_SavingTransactions, m_SavingTransactions_exp));
-    LOGGER.log(Level.FINE, "Result:" + compareINGSavingTrans(l_SavingTransactions, m_SavingTransactions_exp));
+    assertTrue(
+        compareINGSavingTrans(l_SavingTransactions, m_SavingTransactions_exp));
+    LOGGER.log(Level.FINE,
+        "Result:" + compareINGSavingTrans(l_SavingTransactions,
+            m_SavingTransactions_exp));
   }
 
   /**
@@ -177,7 +184,8 @@ public class IngTransactionsTest {
 
     loadOFXTransactionExp();
     assertTrue(compareOFXTrans(l_OfxTransactions, m_OfxTransactions_exp));
-    LOGGER.log(Level.FINE, "Result:" + compareOFXTrans(l_OfxTransactions, m_OfxTransactions_exp));
+    LOGGER.log(Level.FINE,
+        "Result:" + compareOFXTrans(l_OfxTransactions, m_OfxTransactions_exp));
   }
 
   /**
@@ -243,10 +251,13 @@ public class IngTransactionsTest {
    * Define Expected results for ING transactions.
    */
   private void loadINGTransactionExp() {
-    m_Transactions_exp.add(addIngTransaction("20230523", "a Acchouder 7", "NL90KNAB0445266309", "", "GT", "Af",
-        "2000,00", "Online bankieren", "Naar Oranje spaarrekening K55512345 Valutadatum: 23-05-2023", "446,38", ""));
-    m_Transactions_exp.add(addIngTransaction("20230523", "Acchouder 8", "NL90KNAB0445266309", "NL58INGB0702712760",
-        "VZ", "Bij", "821,98", "Verzamelbetaling",
+    m_Transactions_exp.add(addIngTransaction("20230523", "a Acchouder 7",
+        "NL90KNAB0445266309", "", "GT", "Af", "2000,00", "Online bankieren",
+        "Naar Oranje spaarrekening K55512345 Valutadatum: 23-05-2023", "446,38",
+        ""));
+    m_Transactions_exp.add(addIngTransaction("20230523", "Acchouder 8",
+        "NL90KNAB0445266309", "NL58INGB0702712760", "VZ", "Bij", "821,98",
+        "Verzamelbetaling",
         "Naam: Acchouder 8 Omschrijving: P0000200000000000231148665230523 PWJ 30-04-23/30-04-23 Acchouder 7 IBAN: NL58INGB0702712760 Kenmerk: DK13 110520EA-01120651634 Valutadatum: 23-05-2023",
         "2446,38", ""));
   }
@@ -255,14 +266,17 @@ public class IngTransactionsTest {
    * Define Expected results for ING saving transactions.
    */
   private void loadINGSavingTransactionExp() {
+    m_SavingTransactions_exp.add(addIngSavingTransaction("2023-05-26",
+        "Overboeking van betaalrekening NL94COBA0678011583", "K 444-12345",
+        "sprek 1", "NL94COBA0678011583", "Bij", 2500.00, "EUR", "Inleg", "",
+        2750.00));
+    m_SavingTransactions_exp.add(addIngSavingTransaction("2023-05-25",
+        "Overboeking naar betaalrekening NL94COBA0678011583", "K 444-12345",
+        "sprek 1", "NL94COBA0678011583", "Af", 250.00, "EUR", "Opname", "",
+        250.00));
     m_SavingTransactions_exp
-        .add(addIngSavingTransaction("2023-05-26", "Overboeking van betaalrekening NL94COBA0678011583", "K 444-12345",
-            "sprek 1", "NL94COBA0678011583", "Bij", 2500.00, "EUR", "Inleg", "", 2750.00));
-    m_SavingTransactions_exp
-        .add(addIngSavingTransaction("2023-05-25", "Overboeking naar betaalrekening NL94COBA0678011583", "K 444-12345",
-            "sprek 1", "NL94COBA0678011583", "Af", 250.00, "EUR", "Opname", "", 250.00));
-    m_SavingTransactions_exp.add(addIngSavingTransaction("2023-05-01", "Rente", "K 444-12345", "sprek 1", "", "Bij",
-        0.75, "EUR", "Rente", "", 1650.75));
+        .add(addIngSavingTransaction("2023-05-01", "Rente", "K 444-12345",
+            "sprek 1", "", "Bij", 0.75, "EUR", "Rente", "", 1650.75));
   }
 
   /*
@@ -278,19 +292,25 @@ public class IngTransactionsTest {
    * Define Expected results for OFX transactions.
    */
   private void loadOFXTransactionExp() {
-    m_OfxTransactions_exp
-        .add(addOfxTransaction("INGBNL2A", "20230523200000", "20230523", "NL90KNAB0445266309", "a Acchouder 7",
-            "K55512345", "PAYMENT", -2000.00, "Naar Oranje spaarrekening K55512345 Valutadatum: 23-05-2023", 446.38));
-    m_OfxTransactions_exp.add(addOfxTransaction("INGBNL2A", "2023052382198", "20230523", "NL90KNAB0445266309",
-        "Acchouder 8", "NL58INGB0702712760", "CREDIT", 821.98,
+    m_OfxTransactions_exp.add(addOfxTransaction("INGBNL2A", "20230523200000",
+        "20230523", "NL90KNAB0445266309", "a Acchouder 7", "K55512345",
+        "PAYMENT", -2000.00,
+        "Naar Oranje spaarrekening K55512345 Valutadatum: 23-05-2023", 446.38));
+    m_OfxTransactions_exp.add(addOfxTransaction("INGBNL2A", "2023052382198",
+        "20230523", "NL90KNAB0445266309", "Acchouder 8", "NL58INGB0702712760",
+        "CREDIT", 821.98,
         "P0000200000000000231148665230523 PWJ 30-04-23/30-04-23 Acchouder 7 IBAN: NL58INGB0702712760 Kenmerk: DK13 110520EA-01120651634 Valutadatum: 23-05-2023",
         2446.38));
-    m_OfxTransactions_exp.add(addOfxTransaction("INGBNL2A", "20230526250000", "20230526", "K444-12345",
-        "Overboeking van betaalrekening NL94COBA0678011583", "NL94COBA0678011583", "CREDIT", 2500.00, "", 2750.00));
-    m_OfxTransactions_exp.add(addOfxTransaction("INGBNL2A", "2023052525000", "20230525", "K444-12345",
-        "Overboeking naar betaalrekening NL94COBA0678011583", "NL94COBA0678011583", "DEBIT", -250.00, "", 250.00));
-    m_OfxTransactions_exp.add(addOfxTransaction("INGBNL2A", "20230501075", "20230501", "K444-12345", "Rente", "",
-        "CREDIT", 0.75, "", 1650.75));
+    m_OfxTransactions_exp
+        .add(addOfxTransaction("INGBNL2A", "20230526250000", "20230526",
+            "K444-12345", "Overboeking van betaalrekening NL94COBA0678011583",
+            "NL94COBA0678011583", "CREDIT", 2500.00, "", 2750.00));
+    m_OfxTransactions_exp
+        .add(addOfxTransaction("INGBNL2A", "2023052525000", "20230525",
+            "K444-12345", "Overboeking naar betaalrekening NL94COBA0678011583",
+            "NL94COBA0678011583", "DEBIT", -250.00, "", 250.00));
+    m_OfxTransactions_exp.add(addOfxTransaction("INGBNL2A", "20230501075",
+        "20230501", "K444-12345", "Rente", "", "CREDIT", 0.75, "", 1650.75));
   }
 
   /**
@@ -298,15 +318,18 @@ public class IngTransactionsTest {
    */
   private void loadOFXMetaInfoExp() {
     m_metainfo_exp.put("NL90KNAB0445266309",
-        addOfxMetaInfo("INGBNL2A", "NL90KNAB0445266309", "", "ING_Enkele", "20230523", "20230523", 446.38));
-    m_metainfo_exp.put("K444-12345", addOfxMetaInfo("INGBNL2A", "K444-12345", "Aap_NL94COBA0678011583",
-        "ING_Enkele_spaar", "20230501", "20230526", 2750.00));
+        addOfxMetaInfo("INGBNL2A", "NL90KNAB0445266309", "", "ING_Enkele",
+            "20230523", "20230523", 446.38));
+    m_metainfo_exp.put("K444-12345",
+        addOfxMetaInfo("INGBNL2A", "K444-12345", "Aap_NL94COBA0678011583",
+            "ING_Enkele_spaar", "20230501", "20230526", 2750.00));
   }
 
 //K444-12345;Aap_NL94COBA0678011583;ING_Enkele_spaar;20230501;20230526;2750.0
   // ING Transactions
-  private IngTransaction addIngTransaction(String a_datum, String a_omschrijving, String a_rekening,
-      String a_tegenrekening, String a_code, String a_af_bij, String a_bedrag, String a_mutatiesoort,
+  private IngTransaction addIngTransaction(String a_datum,
+      String a_omschrijving, String a_rekening, String a_tegenrekening,
+      String a_code, String a_af_bij, String a_bedrag, String a_mutatiesoort,
       String a_mededelingen, String a_saldoNaMutatie, String a_tag) {
     IngTransaction l_trans = new IngTransaction();
     // "Datum";"Naam / Omschrijving";"Rekening";"Tegenrekening";"Code";"Af
@@ -327,11 +350,13 @@ public class IngTransactionsTest {
   }
 
   // ING Saving transactions
-  private IngSavingTransaction addIngSavingTransaction(String a_datum, String a_omschrijving, String a_rekening,
-      String a_Rekeningnaam, String a_tegenrekening, String a_af_bij, double a_bedrag, String a_valuta,
+  private IngSavingTransaction addIngSavingTransaction(String a_datum,
+      String a_omschrijving, String a_rekening, String a_Rekeningnaam,
+      String a_tegenrekening, String a_af_bij, double a_bedrag, String a_valuta,
       String a_mutatiesoort, String a_mededelingen, double a_saldoNaMutatie) {
     IngSavingTransaction l_trans = new IngSavingTransaction();
-    // Datum Omschrijving Rekening Rekening naam Tegenrekening Af Bij Bedrag Valuta
+    // Datum Omschrijving Rekening Rekening naam Tegenrekening Af Bij Bedrag
+    // Valuta
     // Mutatiesoort Mededelingen Saldo na mutatie
     l_trans.setDatum(a_datum);
     l_trans.setOmschrijving(a_omschrijving);
@@ -348,8 +373,10 @@ public class IngTransactionsTest {
   }
 
   // Load OfxTransaction
-  private OfxTransaction addOfxTransaction(String a_bankcode, String a_fitid, String a_dtposted, String a_account,
-      String a_name, String a_accountto, String a_trntype, double a_trnamt, String a_memo, double a_Saldo_na_mutatie) {
+  private OfxTransaction addOfxTransaction(String a_bankcode, String a_fitid,
+      String a_dtposted, String a_account, String a_name, String a_accountto,
+      String a_trntype, double a_trnamt, String a_memo,
+      double a_Saldo_na_mutatie) {
     OfxTransaction l_trans = new OfxTransaction();
     l_trans.setBankCode(a_bankcode);
     l_trans.setFitid(a_fitid);
@@ -367,8 +394,9 @@ public class IngTransactionsTest {
   }
 
   // Load OFX Meta info
-  private OfxMetaInfo addOfxMetaInfo(String a_bankcode, String a_account, String a_prefix, String a_suffix,
-      String a_mindate, String a_maxdate, double a_balanceafter) {
+  private OfxMetaInfo addOfxMetaInfo(String a_bankcode, String a_account,
+      String a_prefix, String a_suffix, String a_mindate, String a_maxdate,
+      double a_balanceafter) {
     OfxMetaInfo l_metaInfo = new OfxMetaInfo(a_bankcode);
 
     // getAccount(), getPrefix(), getSuffix(), getMinDate(), getMaxDate(),
@@ -390,7 +418,8 @@ public class IngTransactionsTest {
    * @param a_trans2 List of expected ING transactions.
    * @return
    */
-  private boolean compareINGTrans(List<IngTransaction> a_trans1, List<IngTransaction> a_trans2) {
+  private boolean compareINGTrans(List<IngTransaction> a_trans1,
+      List<IngTransaction> a_trans2) {
     boolean bstat = false;
     if (a_trans1.size() == a_trans2.size()) {
       for (int i = 0; i < a_trans1.size(); i++) {
@@ -407,7 +436,8 @@ public class IngTransactionsTest {
    * @param a_trans2 List of expected ING Saving transactions.
    * @return
    */
-  private boolean compareINGSavingTrans(List<IngSavingTransaction> a_trans1, List<IngSavingTransaction> a_trans2) {
+  private boolean compareINGSavingTrans(List<IngSavingTransaction> a_trans1,
+      List<IngSavingTransaction> a_trans2) {
     boolean bstat = false;
     if (a_trans1.size() == a_trans2.size()) {
       for (int i = 0; i < a_trans1.size(); i++) {
@@ -422,10 +452,11 @@ public class IngTransactionsTest {
    * 
    * @param a_trans1 OFX Transaction 1
    * @param a_trans2 OFX Transaction 2
-   * @return Result, OFX transactions are equal (true) or if not equal then result
-   *         is False.
+   * @return Result, OFX transactions are equal (true) or if not equal then
+   *         result is False.
    */
-  private boolean compareOFXTrans(List<OfxTransaction> a_trans1, List<OfxTransaction> a_trans2) {
+  private boolean compareOFXTrans(List<OfxTransaction> a_trans1,
+      List<OfxTransaction> a_trans2) {
     boolean bstat = false;
     if (a_trans1.size() == a_trans2.size()) {
       for (int i = 0; i < a_trans1.size(); i++) {
