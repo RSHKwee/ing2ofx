@@ -6,14 +6,9 @@ import java.io.File;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import javax.swing.JFrame;
-
-import org.assertj.swing.core.BasicRobot;
-import org.assertj.swing.core.Robot;
 import org.assertj.swing.fixture.FrameFixture;
 import org.assertj.swing.fixture.JCheckBoxFixture;
 import org.assertj.swing.fixture.JFileChooserFixture;
-import org.assertj.swing.launcher.ApplicationLauncher;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -24,6 +19,7 @@ import kwee.logger.MyLogger;
 import kwee.logger.TestLogger;
 import kwee.testutils.TestFunctions;
 import kwee.testutils.asserts.AssertFiles;
+import kwee.testutils.swing.setup_GUI;
 
 public class GUILayoutTest {
   private static final Logger LOGGER = MyLogger.getLogger();
@@ -84,27 +80,7 @@ public class GUILayoutTest {
     m_param.save();
     m_assertFiles = new AssertFiles(m_OutputDir, m_DirExp_Suffux);
 
-    // Start de applicatie via ApplicationLauncher (deze roept createAndShowGUI
-    // zelf aan op de EDT). Niet daarna nog eens createAndShowGUI() aanroepen.
-    ApplicationLauncher.application(kwee.ing2ofx.main.Main.class).start();
-
-    // Robot en fixture ophalen; waitForIdle synchroniseert met de EDT
-    // in plaats van een blinde sleep.
-    Robot robot = BasicRobot.robotWithCurrentAwtHierarchy();
-    robot.waitForIdle();
-
-    // Haal het frame op dat door de applicatie is aangemaakt.
-    JFrame l_frame = robot.finder().find(
-        new org.assertj.swing.core.GenericTypeMatcher<JFrame>(JFrame.class) {
-          @Override
-          protected boolean isMatching(JFrame frame) {
-            return frame.isShowing();
-          }
-        });
-
-    frame = new FrameFixture(robot, l_frame);
-    frame.robot().waitForIdle();
-
+    frame = setup_GUI.InitGUI(kwee.ing2ofx.main.Main.class);
     TestLogger.setup(Level.INFO);
   }
 
