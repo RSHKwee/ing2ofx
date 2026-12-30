@@ -1,11 +1,13 @@
 package kwee.ing2ofx.gui;
 
+import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.assertj.swing.finder.JFileChooserFinder;
 import org.assertj.swing.fixture.FrameFixture;
 import org.assertj.swing.fixture.JCheckBoxFixture;
 import org.assertj.swing.fixture.JFileChooserFixture;
@@ -100,7 +102,8 @@ public class GUILayoutCombineTest {
     FileUtils.checkCreateDirectory(m_OutputDir + "/" + m_OfxCombine);
 
     frame.button("OutputFolder").click();
-    JFileChooserFixture fileChooser = frame.fileChooser();
+    JFileChooserFixture fileChooser = JFileChooserFinder.findFileChooser()
+        .withTimeout(15, SECONDS).using(frame.robot());
     fileChooser.setCurrentDirectory(new File(m_OutputDir + "/" + m_OfxCombine));
     fileChooser.approve();
 
@@ -167,7 +170,8 @@ public class GUILayoutCombineTest {
 
     // Define Synonym file
     frame.menuItem("SynonymFile").click();
-    JFileChooserFixture fileChoosersyn = frame.fileChooser();
+    JFileChooserFixture fileChoosersyn = JFileChooserFinder.findFileChooser()
+        .withTimeout(15, SECONDS).using(frame.robot());
     fileChoosersyn.setCurrentDirectory(new File(m_OutputDir));
     fileChoosersyn.fileNameTextBox().setText(c_SynonymFile);
     fileChoosersyn.approve();
@@ -242,7 +246,8 @@ public class GUILayoutCombineTest {
     checkBox.uncheck();
 
     frame.button("OutputFolder").click();
-    JFileChooserFixture fileChooser = frame.fileChooser();
+    JFileChooserFixture fileChooser = JFileChooserFinder.findFileChooser()
+        .withTimeout(15, SECONDS).using(frame.robot());
     fileChooser
         .setCurrentDirectory(new File(m_OutputDir + "/" + m_OfxCombineDouble));
     fileChooser.approve();
@@ -322,7 +327,8 @@ public class GUILayoutCombineTest {
     checkBox.uncheck();
 
     frame.button("OutputFolder").click();
-    JFileChooserFixture fileChooser = frame.fileChooser();
+    JFileChooserFixture fileChooser = JFileChooserFinder.findFileChooser()
+        .withTimeout(15, SECONDS).using(frame.robot());
     fileChooser
         .setCurrentDirectory(new File(m_OutputDir + "/" + m_OfxCombineSimple));
     fileChooser.approve();
